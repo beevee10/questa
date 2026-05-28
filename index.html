@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reflection & Connection Survey</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Playfair Display (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════ BACKGROUND ORBS ═══════════════ -->
+  <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--3" aria-hidden="true"></div>
+
+  <!-- ═══════════════ STICKY HEADER ═══════════════ -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <div class="site-header__logo">
+        <span class="logo-icon" aria-hidden="true">✦</span>
+        <span class="logo-text">ReflectConnect</span>
+      </div>
+      <div class="site-header__badge">Confidential Survey</div>
+    </div>
+  </header>
+
+  <!-- ═══════════════ MAIN WRAPPER ═══════════════ -->
+  <main class="main-wrapper">
+
+    <!-- ── HERO SECTION ── -->
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="hero__eyebrow">A moment of honest reflection</p>
+      <h1 class="hero__title" id="hero-title">
+        Open Heart,<br /><em>Open Mind</em>
+      </h1>
+      <p class="hero__subtitle">
+        Your answers are private, meaningful, and deeply valued.<br />
+        Take your time — there are no wrong answers here.
+      </p>
+      <!-- Progress bar sits below hero -->
+      <div class="progress-wrap" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Form completion progress" id="progressWrap">
+        <div class="progress-bar" id="progressBar"></div>
+        <span class="progress-label" id="progressLabel">Step 1 of 4</span>
+      </div>
+    </section>
+
+    <!-- ═══════════════ FORM CARD ═══════════════ -->
+    <div class="form-card" id="formCard">
+
+      <!-- ── STEP TABS (decorative top tabs) ── -->
+      <div class="step-tabs" aria-hidden="true">
+        <div class="step-tab step-tab--active" data-step="1">
+          <span class="step-tab__dot"></span>
+          <span class="step-tab__label">Identity</span>
+        </div>
+        <div class="step-tab" data-step="2">
+          <span class="step-tab__dot"></span>
+          <span class="step-tab__label">Connections</span>
+        </div>
+        <div class="step-tab" data-step="3">
+          <span class="step-tab__dot"></span>
+          <span class="step-tab__label">Reflections</span>
+        </div>
+        <div class="step-tab" data-step="4">
+          <span class="step-tab__dot"></span>
+          <span class="step-tab__label">Deep Truth</span>
+        </div>
+      </div>
+
+      <!-- ══════════ ACTUAL FORM ══════════ -->
+      <form id="qaForm" novalidate>
+
+        <!-- ─────────── STEP 1: Identity ─────────── -->
+        <fieldset class="form-step form-step--active" data-step="1" aria-labelledby="step1-legend">
+          <legend class="step-legend" id="step1-legend">
+            <span class="step-legend__number">01</span>
+            <span class="step-legend__text">Who You Are</span>
+          </legend>
+
+          <!-- Full Name -->
+          <div class="field-group">
+            <label class="field-label" for="fullName">
+              <span class="field-icon" aria-hidden="true">👤</span>
+              Your Full Name
+              <span class="required-star" aria-label="required">*</span>
+            </label>
+            <input
+              class="field-input"
+              type="text"
+              id="fullName"
+              name="fullName"
+              placeholder="e.g. Chinyere Obiora"
+              required
+              autocomplete="name"
+            />
+            <span class="field-error" id="fullName-error" role="alert"></span>
+          </div>
+
+          <!-- Age -->
+          <div class="field-group">
+            <label class="field-label" for="age">
+              <span class="field-icon" aria-hidden="true">🎂</span>
+              Your Age
+              <span class="required-star" aria-label="required">*</span>
+            </label>
+            <input
+              class="field-input"
+              type="number"
+              id="age"
+              name="age"
+              placeholder="e.g. 26"
+              min="10"
+              max="120"
+              required
+            />
+            <span class="field-error" id="age-error" role="alert"></span>
+          </div>
+
+          <!-- Gender -->
+          <div class="field-group">
+            <label class="field-label" for="gender">
+              <span class="field-icon" aria-hidden="true">⚧</span>
+              Gender
+              <span class="required-star" aria-label="required">*</span>
+            </label>
+            <div class="select-wrap">
+              <select class="field-input field-select" id="gender" name="gender" required>
+                <option value="" disabled selected>Select your gender</option>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="select-arrow" aria-hidden="true">▾</span>
+            </div>
+            <span class="field-error" id="gender-error" role="alert"></span>
+          </div>
+
+          <!-- Local Government -->
+          <div class="field-group">
+            <label class="field-label" for="localGovt">
+              <span class="field-icon" aria-hidden="true">📍</span>
+              What local government are you from?
+              <span class="required-star" aria-label="required">*</span>
+            </label>
+            <input
+              class="field-input"
+              type="text"
+              id="localGovt"
+              name="localGovt"
+              placeholder="e.g. Enugu North LGA"
+              required
+            />
+            <span class="field-error" id="localGovt-error" role="alert"></span>
+          </div>
+
+          <!-- Navigation -->
+          <div class="step-nav">
+            <button type="button" class="btn btn--next" data-next="2">
+              Continue
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </fieldset>
+
+        <!-- ─────────── STEP 2: Connections ─────────── -->
+        <fieldset class="form-step" data-step="2" aria-labelledby="step2-legend">
+          <legend class="step-legend" id="step2-legend">
+            <span class="step-legend__number">02</span>
+            <span class="step-legend__text">Your Connections</span>
+          </legend>
+
+          <!-- Number of friends -->
+          <div class="field-group">
+            <label class="field-label" for="numFriends">
+              <span class="field-icon" aria-hidden="true">👥</span>
+              How many friends do you have?
+              <span class="required-star" aria-label="required">*</span>
+            </label>
+            <div class="radio-group" role="group" aria-labelledby="numFriends-label">
+              <label class="radio-option"><input type="radio" name="numFriends" value="None (0)" required /> None (0)</label>
+              <label class="radio-option"><input type="radio" name="numFriends" value="A few (1–5)" /> A few (1–5)</label>
+              <label class="radio-option"><input type="radio" name="numFriends" value="Some (6–15)" /> Some (6–15)</label>
+              <label class="radio-option"><input type="radio" name="numFriends" value="Many (16–50)" /> Many (16–50)</label>
+              <label class="radio-option"><input type="radio" name="numFriends" value="Too many to count (50+)" /> Too many to count (50+)</label>
+            </div>
+            <span class="field-error" id="numFriends-error" role="alert"></span>
+          </div>
+
+          <!-- Number of priest friends -->
+          <div class="field-group">
+            <label class="field-label" for="priestFriends">
+              <span class="field-icon" aria-hidden="true">⛪</span>
+              How many priest friends do you have?
+              <span class="required-star" aria-label="required">*</span>
+            </label>
+            <div class="radio-group" role="group">
+              <label class="radio-option"><input type="radio" name="priestFriends" value="None" required /> None</label>
+              <label class="radio-option"><input type="radio" name="priestFriends" value="One (1)" /> One (1)</label>
+              <label class="radio-option"><input type="radio" name="priestFriends" value="A few (2–5)" /> A few (2–5)</label>
+              <label class="radio-option"><input type="radio" name="priestFriends" value="Several (6+)" /> Several (6+)</label>
+            </div>
+            <span class="field-error" id="priestFriends-error" role="alert"></span>
+          </div>
+
+          <!-- Sexual intimacy with priest -->
+          <div class="field-group field-group--sensitive">
+            <div class="sensitive-badge" aria-label="Sensitive question">🔒 Sensitive</div>
+            <label class="field-label" for="intimacyPriest">
+              <span class="field-icon" aria-hidden="true">🕊️</span>
+              Have you ever been sexually intimate with a priest?
+              <span class="required-star" aria-label="required">*</span>
+            </label>
+            <p class="field-hint">Your answer is completely confidential and will not be judged.</p>
+            <div class="radio-group radio-group--row" role="group">
+              <label class="radio-option"><input type="radio" name="intimacyPriest" value="Yes" required /> Yes</label>
+              <label class="radio-option"><input type="radio" name="intimacyPriest" value="No" /> No</label>
+              <label class="radio-option"><input type="radio" name="intimacyPriest" value="Prefer not to say" /> Prefer not to say</label>
+            </div>
+            <span class="field-error" id="intimacyPriest-error" role="alert"></span>
+          </div>
+
+          <!-- Navigation -->
+          <div class="step-nav step-nav--split">
+            <button type="button" class="btn btn--back" data-prev="1">
+              <span class="btn-arrow" aria-hidden="true">←</span>
+              Back
+            </button>
+            <button type="button" class="btn btn--next" data-next="3">
+              Continue
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </fieldset>
+
+        <!-- ─────────── STEP 3: Reflections About Me ─────────── -->
+        <fieldset class="form-step" data-step="3" aria-labelledby="step3-legend">
+          <legend class="step-legend" id="step3-legend">
+            <span class="step-legend__number">03</span>
+            <span class="step-legend__text">Reflections About Me</span>
+          </legend>
+
+          <!-- First impression -->
+          <div class="field-group">
+            <label class="field-label" for="firstImpression">
+              <span class="field-icon" aria-hidden="true">💭</span>
+              What comes to your mind when you see me?
+              <span class="required-star" aria-label="required">*</span>
+            </label>
+            <textarea
+              class="field-input field-textarea"
+              id="firstImpression"
+              name="firstImpression"
+              placeholder="Be honest — your first thoughts, feelings, or words..."
+              rows="3"
+              required
+            ></textarea>
+            <span class="field-error" id="firstImpression-error" role="alert"></span>
+          </div>
+
+          <!-- What you like -->
+          <div class="field-group">
+            <label class="field-label" for="whatYouLike">
+              <span class="field-icon" aria-hidden="true">❤️</span>
+              What do you like about me?
+              <span class="required-star" aria-label="required">*</span>
+            </label>
+            <textarea
+              class="field-input field-textarea"
+              id="whatYouLike"
+              name="whatYouLike"
+              placeholder="Share the qualities, traits, or things that attract or inspire you..."
+              rows="3"
+              required
+            ></textarea>
+            <span class="field-error" id="whatYouLike-error" role="alert"></span>
+          </div>
+
+          <!-- What you dislike -->
+          <div class="field-group">
+            <label class="field-label" for="whatYouDislike">
+              <span class="field-icon" aria-hidden="true">🤔</span>
+              What do you dislike about me?
+              <span class="required-star" aria-label="required">*</span>
+            </label>
+            <textarea
+              class="field-input field-textarea"
+              id="whatYouDislike"
+              name="whatYouDislike"
+              placeholder="Honest feedback helps me grow. Please share freely..."
+              rows="3"
+              required
+            ></textarea>
+            <span class="field-error" id="whatYouDislike-error" role="alert"></span>
+          </div>
+
+          <!-- What to develop -->
+          <div class="field-group">
+            <label class="field-label" for="developArea">
+              <span class="field-icon" aria-hidden="true">🌱</span>
+              What do you want me to develop on?
+              <span class="required-star" aria-label="required">*</span>
+            </label>
+            <textarea
+              class="field-input field-textarea"
+              id="developArea"
+              name="developArea"
+              placeholder="Skills, character, spirituality, communication — anything..."
+              rows="3"
+              required
+            ></textarea>
+            <span class="field-error" id="developArea-error" role="alert"></span>
+          </div>
+
+          <!-- Navigation -->
+          <div class="step-nav step-nav--split">
+            <button type="button" class="btn btn--back" data-prev="2">
+              <span class="btn-arrow" aria-hidden="true">←</span>
+              Back
+            </button>
+            <button type="button" class="btn btn--next" data-next="4">
+              Continue
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </fieldset>
+
+        <!-- ─────────── STEP 4: Deep Truth ─────────── -->
+        <fieldset class="form-step" data-step="4" aria-labelledby="step4-legend">
+          <legend class="step-legend" id="step4-legend">
+            <span class="step-legend__number">04</span>
+            <span class="step-legend__text">Deep Truth</span>
+          </legend>
+
+          <!-- Matured person -->
+          <div class="field-group">
+            <label class="field-label" for="maturedPerson">
+              <span class="field-icon" aria-hidden="true">🧠</span>
+              What is your idea of a matured person?
+              <span class="required-star" aria-label="required">*</span>
+            </label>
+            <textarea
+              class="field-input field-textarea"
+              id="maturedPerson"
+              name="maturedPerson"
+              placeholder="Describe what maturity looks like to you in mindset, behaviour, or life choices..."
+              rows="3"
+              required
+            ></textarea>
+            <span class="field-error" id="maturedPerson-error" role="alert"></span>
+          </div>
+
+          <!-- Never told anyone -->
+          <div class="field-group field-group--sensitive">
+            <div class="sensitive-badge" aria-label="Private question">🔒 Private</div>
+            <label class="field-label" for="neverTold">
+              <span class="field-icon" aria-hidden="true">🤫</span>
+              Tell me something you have never told anyone.
+              <span class="required-star" aria-label="required">*</span>
+            </label>
+            <p class="field-hint">This is a safe, judgment-free space. Share what feels right.</p>
+            <textarea
+              class="field-input field-textarea"
+              id="neverTold"
+              name="neverTold"
+              placeholder="A secret, fear, dream, experience — whatever you've kept inside..."
+              rows="4"
+              required
+            ></textarea>
+            <span class="field-error" id="neverTold-error" role="alert"></span>
+          </div>
+
+          <!-- Biggest personal struggle -->
+          <div class="field-group">
+            <label class="field-label" for="biggestStruggle">
+              <span class="field-icon" aria-hidden="true">⚔️</span>
+              What is your biggest personal struggle right now?
+            </label>
+            <textarea
+              class="field-input field-textarea"
+              id="biggestStruggle"
+              name="biggestStruggle"
+              placeholder="Emotional, spiritual, career, relationships — whatever weighs on you..."
+              rows="3"
+            ></textarea>
+          </div>
+
+          <!-- Dream for life -->
+          <div class="field-group">
+            <label class="field-label" for="dreamLife">
+              <span class="field-icon" aria-hidden="true">✨</span>
+              What is your deepest dream for your life?
+            </label>
+            <textarea
+              class="field-input field-textarea"
+              id="dreamLife"
+              name="dreamLife"
+              placeholder="If nothing were impossible, what life would you love to live?..."
+              rows="3"
+            ></textarea>
+          </div>
+
+          <!-- Spiritual state -->
+          <div class="field-group">
+            <label class="field-label" for="spiritualState">
+              <span class="field-icon" aria-hidden="true">🕯️</span>
+              How would you describe your spiritual life currently?
+            </label>
+            <div class="select-wrap">
+              <select class="field-input field-select" id="spiritualState" name="spiritualState">
+                <option value="" disabled selected>Choose one…</option>
+                <option value="Thriving — close to God">Thriving — close to God</option>
+                <option value="Growing — still finding my way">Growing — still finding my way</option>
+                <option value="Struggling — distant from faith">Struggling — distant from faith</option>
+                <option value="Uncertain — questioning everything">Uncertain — questioning everything</option>
+                <option value="Not religious at all">Not religious at all</option>
+              </select>
+              <span class="select-arrow" aria-hidden="true">▾</span>
+            </div>
+          </div>
+
+          <!-- One thing to change -->
+          <div class="field-group">
+            <label class="field-label" for="oneChange">
+              <span class="field-icon" aria-hidden="true">🔄</span>
+              If you could change one thing about your life right now, what would it be?
+            </label>
+            <textarea
+              class="field-input field-textarea"
+              id="oneChange"
+              name="oneChange"
+              placeholder="Be as specific or general as you like..."
+              rows="3"
+            ></textarea>
+          </div>
+
+          <!-- Message for me -->
+          <div class="field-group">
+            <label class="field-label" for="messageForMe">
+              <span class="field-icon" aria-hidden="true">💌</span>
+              Is there anything else you'd like me to know?
+            </label>
+            <textarea
+              class="field-input field-textarea"
+              id="messageForMe"
+              name="messageForMe"
+              placeholder="A prayer request, encouragement, question, or anything on your heart..."
+              rows="4"
+            ></textarea>
+          </div>
+
+          <!-- ── SUBMIT ── -->
+          <div class="step-nav step-nav--split">
+            <button type="button" class="btn btn--back" data-prev="3">
+              <span class="btn-arrow" aria-hidden="true">←</span>
+              Back
+            </button>
+            <button type="submit" class="btn btn--submit" id="submitBtn">
+              <span class="btn-label">Send to WhatsApp</span>
+              <span class="btn-icon" aria-hidden="true">
+                <!-- WhatsApp leaf SVG -->
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="20" height="20">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                </svg>
+              </span>
+              <!-- Loading spinner (hidden by default) -->
+              <span class="btn-spinner" id="btnSpinner" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" xmlns="http://www.w3.org/2000/svg" width="20" height="20">
+                  <circle cx="12" cy="12" r="10" stroke-opacity="0.3"/>
+                  <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </fieldset>
+
+      </form><!-- /form -->
+
+      <!-- ── Confidentiality notice ── -->
+      <p class="confidentiality-note">
+        🔒 All responses are confidential and sent only to the recipient via WhatsApp.
+        No data is stored on any server.
+      </p>
+
+    </div><!-- /form-card -->
+  </main>
+
+  <!-- ═══════════════ SUCCESS OVERLAY ═══════════════ -->
+  <div class="success-overlay" id="successOverlay" aria-hidden="true" role="dialog" aria-labelledby="success-title" aria-modal="true">
+    <div class="success-card">
+      <div class="success-icon-wrap" aria-hidden="true">
+        <svg class="success-checkmark" viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+          <circle class="success-checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+          <path class="success-checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+        </svg>
+      </div>
+      <h2 class="success-title" id="success-title">Responses Received!</h2>
+      <p class="success-body">
+        Thank you for your honesty and trust.<br/>
+        WhatsApp is opening to deliver your message now.
+      </p>
+      <div class="success-progress-bar">
+        <div class="success-progress-fill" id="successProgressFill"></div>
+      </div>
+      <p class="success-timer" id="successTimer">Redirecting in 3 seconds…</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
